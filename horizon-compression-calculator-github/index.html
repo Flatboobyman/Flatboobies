@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare a proposed differential floor-compression model with the conventional geometric horizon calculation.">
+  <title>Horizon & Floor Compression Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Interactive measurement model</p>
+      <h1>Horizon & Floor Compression Calculator</h1>
+      <p class="intro">Compare a proposed upward floor-compression model with the conventional geometric horizon calculation.</p>
+      <div class="notice"><strong>Important:</strong> The floor-compression calculation is a hypothesis based on the supplied diagrams, not an established or experimentally validated law. Its assumptions are shown below so users can test and challenge them.</div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / Inputs</p><h2>Set the viewing conditions</h2></div>
+        <button id="reset" class="button secondary" type="button">Reset values</button>
+      </div>
+      <div class="inputs">
+        <label>Observer eye height <span class="unit">feet</span>
+          <input id="eyeHeight" type="number" min="0.01" step="0.1" value="5.6">
+        </label>
+        <label>Convergence angle <span class="unit">degrees</span>
+          <input id="angle" type="number" min="0.000001" max="89.9" step="0.001" value="0.02">
+          <small>Used by the proposed compression model.</small>
+        </label>
+        <label>Object distance <span class="unit">miles</span>
+          <input id="objectDistance" type="number" min="0" step="0.1" value="10">
+        </label>
+        <label>Object height <span class="unit">feet</span>
+          <input id="objectHeight" type="number" min="0" step="0.1" value="100">
+        </label>
+      </div>
+      <p class="hint">All distances are measured horizontally from the observer in this calculator. The object is treated as upright, with its base at the same ground level as the observer.</p>
+    </section>
+
+    <section class="results-grid">
+      <article class="result-card model">
+        <p class="eyebrow">02 / Proposed model</p>
+        <h2>Differential floor compression</h2>
+        <p class="model-desc">Assumes the apparent floor line rises at a constant angle until it reaches eye level.</p>
+        <div class="metric"><span>Predicted horizon distance</span><strong id="compressionHorizon">—</strong></div>
+        <div class="metric"><span>Distance beyond predicted horizon</span><strong id="beyondDistance">—</strong></div>
+        <div class="metric"><span>Bottom of object hidden</span><strong id="hiddenHeight">—</strong></div>
+        <div class="metric"><span>Object height remaining visible</span><strong id="visibleHeight">—</strong></div>
+        <div class="metric"><span>Object height hidden</span><strong id="hiddenPercent">—</strong></div>
+      </article>
+
+      <article class="result-card conventional">
+        <p class="eyebrow">03 / Reference model</p>
+        <h2>Geometric horizon</h2>
+        <p class="model-desc">Uses a spherical Earth with radius 3,958.8 miles. No atmospheric refraction is included.</p>
+        <div class="metric"><span>Geometric horizon distance</span><strong id="geometricHorizon">—</strong></div>
+        <div class="metric"><span>Object distance beyond horizon</span><strong id="geometricBeyond">—</strong></div>
+        <div class="metric"><span>Geometric line-of-sight result</span><strong id="geometricStatus">—</strong></div>
+        <p class="hint">This horizon distance is the distance to the tangent point for an observer at the stated height. Whether a particular object's top remains visible also depends on its height and the geometry between observer, Earth and object.</p>
+      </article>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">04 / Visual comparison</p>
+      <h2>How much of the object is visible?</h2>
+      <p class="hint">The green section is the visible height predicted by the proposed compression model; the grey section is the modelled hidden portion. This graphic illustrates the formula, not a measured scene.</p>
+      <div class="visual-wrap">
+        <div class="object-scene">
+          <div class="ground"></div>
+          <div class="object-bar" id="objectBar"><div class="visible-bar" id="visibleBar"></div><div class="hidden-bar" id="hiddenBar"></div></div>
+          <div class="eye-line"><span>Eye level (diagrammatic)</span></div>
+          <div class="distance-label" id="sceneDistance">Object: 10.0 miles</div>
+        </div>
+      </div>
+      <div class="legend"><span><i class="swatch green"></i>Visible in proposed model</span><span><i class="swatch grey"></i>Hidden in proposed model</span></div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">05 / Equations & assumptions</p>
+      <h2>Exactly what is being calculated?</h2>
+      <div class="equation-block">
+        <h3>Proposed floor-compression model</h3>
+        <code>D<sub>h</sub> = H / (5280 × tan θ)</code>
+        <p><code>B = max(0, (D − D<sub>h</sub>) × 5280 × tan θ)</code></p>
+        <p><code>V = max(0, O − B)</code></p>
+        <ul>
+          <li><b>H</b> = observer eye height in feet</li>
+          <li><b>θ</b> = assumed constant upward convergence angle</li>
+          <li><b>D</b> = object distance in miles</li>
+          <li><b>O</b> = object height in feet</li>
+          <li><b>D<sub>h</sub></b> = model's predicted horizon distance in miles</li>
+          <li><b>B</b> = modelled hidden bottom height in feet</li>
+          <li><b>V</b> = modelled visible object height in feet</li>
+        </ul>
+      </div>
+      <div class="equation-block">
+        <h3>Conventional geometric horizon</h3>
+        <code>d = √(2Rh + h²)</code>
+        <p>Here <b>R</b> is Earth's radius in miles and <b>h</b> is observer height converted to miles. This gives the geometric tangent distance for a spherical-Earth approximation.</p>
+      </div>
+      <div class="notice pale"><strong>About the supplied diagram:</strong> It describes differential floor compression, a horizon gap and vertical field-of-view loss. It also shows an example using a 0.02° angle and an approximately 97 ft horizon distance, plus a table of “lower field” and “lower sum” values. The image does not fully define how those table values are derived or provide a complete rule for translating them into the amount of an arbitrary distant object hidden. This calculator therefore does not pretend to reconstruct those missing steps; it exposes a simple constant-angle model that can be tested.</div>
+    </section>
+
+    <section class="panel">
+      <p class="eyebrow">06 / Share & reproduce</p>
+      <h2>Share these settings</h2>
+      <p class="hint">The share link stores the current input values in the URL, so another person can open the same calculation.</p>
+      <button id="share" class="button primary" type="button">Copy share link</button>
+      <span id="shareStatus" class="status" aria-live="polite"></span>
+    </section>
+
+    <footer>
+      <p>Educational calculator. Results depend on the stated assumptions. This tool is not a surveying instrument and should not be used to establish property boundaries, elevations or safety-critical measurements.</p>
+      <p>Open-source project — edit, test and improve the model with measured data.</p>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
